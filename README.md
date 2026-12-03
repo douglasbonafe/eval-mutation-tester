@@ -1,5 +1,7 @@
 # eval-mutation-tester
 
+> **Demo project, demo pipeline.** This repository is a portfolio demo, so its CI is a demo too. To save GitHub Actions minutes it does not run on every push or pull request: it runs on a schedule, on the 1st and 16th of each month (about every 15 days), and on demand from the Actions tab. To use it as a real gate, add `push` and `pull_request` triggers back to the workflow. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them from the Actions tab.
+
 Mutation testing for LLM evals: proves the suite catches injected defects.
 
 An eval suite that passes tells you little on its own. It might pass because the
@@ -133,7 +135,7 @@ fails, and 2 on invalid arguments.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes and pull requests to `main`:
+`.github/workflows/ci.yml` runs on the 1st and 16th of each month and on demand:
 `npm ci`, type check, tests, then `npm run mutation:gate`, which fails the build
 if the strong suite's mutation score drops below 95%. The JSON report is
 uploaded as an artifact. No secrets are used.
