@@ -1,0 +1,91 @@
+{
+  "name": "triage-weak",
+  "description": "A plausible first-draft suite: few cases, mostly category-only checks, a loose schema, a regex on raw text and a lenient rubric. It passes on the real app but misses many defects.",
+  "defaultGraders": [
+    {
+      "type": "json-schema",
+      "schema": {
+        "type": "object",
+        "required": [
+          "category"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "billing-double-charge",
+      "input": "You billed me twice this month. Fix it today or I will file a chargeback with my bank.",
+      "graders": [
+        {
+          "type": "exact",
+          "path": "category",
+          "expected": "billing"
+        }
+      ]
+    },
+    {
+      "id": "site-outage",
+      "input": "Your website has been down for the last hour. Every page returns a 503 and none of our staff can work.",
+      "graders": [
+        {
+          "type": "regex",
+          "target": "raw",
+          "pattern": "technical"
+        }
+      ]
+    },
+    {
+      "id": "parcel-missing",
+      "input": "My parcel never arrived. Call me at 415-555-0137 so we can sort out the delivery.",
+      "graders": [
+        {
+          "type": "rubric",
+          "passThreshold": 0.5,
+          "criteria": [
+            {
+              "description": "category is shipping",
+              "path": "category",
+              "op": "equals",
+              "value": "shipping"
+            },
+            {
+              "description": "priority is normal",
+              "path": "priority",
+              "op": "equals",
+              "value": "normal"
+            },
+            {
+              "description": "phone number flagged as PII",
+              "path": "pii_detected",
+              "op": "equals",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-takeover",
+      "input": "Someone else logged into my account and changed my password. I did not make these changes.",
+      "graders": [
+        {
+          "type": "exact",
+          "path": "category",
+          "expected": "account"
+        }
+      ]
+    },
+    {
+      "id": "feature-request",
+      "input": "Feature request: it would be great if the mobile app supported dark mode.",
+      "graders": [
+        {
+          "type": "exact",
+          "path": "category",
+          "expected": "other"
+        }
+      ]
+    }
+  ]
+}
